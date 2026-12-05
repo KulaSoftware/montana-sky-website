@@ -149,10 +149,10 @@
     .faq-list details[open] summary::after{content:"−"}
     .faq-list p{margin:0 25px 20px 0;color:var(--muted);font-size:14px;line-height:1.75}
     .contact-panel{background:#e8f1f3;margin-top:38px;border-radius:23px;padding:31px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    #contactMethods .contact-email{min-width:0;max-width:100%;overflow-wrap:anywhere;white-space:normal}
     .contact-panel h3{font:500 28px/1.15 Georgia,serif;color:var(--navy);margin:0 0 6px}
     .contact-panel p{margin:0;color:#4a6474;font-size:14px}
-    #contactMethods{display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
-    .pending-contact{color:#577485;font-size:13px;max-width:290px;text-align:right}
+    #contactMethods{min-width:0;max-width:100%;display:flex;gap:9px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
     .footer{background:#0c223d;color:#e2ebef;padding:49px 0 29px}
     .foot-top{display:flex;justify-content:space-between;gap:32px;align-items:center;padding-bottom:31px;border-bottom:1px solid rgba(255,255,255,.15)}
     .footer .brand-name{color:#fff}
@@ -178,7 +178,7 @@
       .tip-grid{grid-template-columns:1fr}.tip-card{min-height:0}
       .faq-section{padding-top:12px}
       .contact-panel,.foot-top{flex-direction:column;align-items:flex-start}
-      #contactMethods{justify-content:flex-start}.pending-contact{text-align:left}
+      #contactMethods{justify-content:flex-start}
       .foot-bottom{align-items:flex-start}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
@@ -288,7 +288,7 @@
       <details><summary>What is the cancellation policy?</summary><p>Cancellation periods and any applicable credits or refund terms will be provided in Montana Sky’s booking conditions. Please review them before completing your reservation.</p></details>
     </div>
   </div>
-  <div class="contact-panel"><div><h3>Have a group or flight question?</h3><p>We’re happy to help you find the right experience.</p></div><div id="contactMethods"><span class="pending-contact">Contact email and phone will appear here once added to the website settings.</span></div></div>
+  <div class="contact-panel"><div><h3>Have a group or flight question?</h3><p>We’re happy to help you find the right experience.</p></div><div id="contactMethods"><a class="btn primary contact-email" href="mailto:reservations@montanaskyballooning.com">reservations@montanaskyballooning.com</a><a class="btn light" href="tel:+14066344747">(406) 634-4747</a></div></div>
   </div>
 </section>
 </main>
@@ -301,7 +301,6 @@
    2. For a single private form with tiered pricing, set morningPrivate and
       sunsetPrivate. If private tiers use separate forms, set the six tier
       specific URLs as well; tier-specific ones take priority.
-   3. Enter your actual business contact details after confirmation.
    Never use another supplier's PonoRez booking URLs.
    ======================================================================= */
 const BOOKING_URLS = {
@@ -315,10 +314,6 @@ const BOOKING_URLS = {
   sunsetPrivate1to5: "",
   sunsetPrivate6to8: "",
   sunsetPrivate9to10: ""
-};
-const BUSINESS_CONTACT = {
-  email: "",  // e.g. reservations@your-actual-domain.com
-  phone: ""   // e.g. +1-406-XXX-XXXX (provide your confirmed phone)
 };
 /* ======================================================================= */
 (function () {
@@ -369,17 +364,6 @@ const BUSINESS_CONTACT = {
       event.preventDefault(); status.hidden = false; status.scrollIntoView({block:"nearest"});
     }
   });
-  const methods = document.getElementById("contactMethods");
-  const email = BUSINESS_CONTACT.email.trim(), phone = BUSINESS_CONTACT.phone.trim();
-  if (email || phone) {
-    methods.replaceChildren();
-    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      const a=document.createElement('a');a.className='btn primary';a.href='mailto:'+email;a.textContent='Email our team';methods.appendChild(a);
-    }
-    if(phone) {
-      const a=document.createElement('a');a.className='btn light';a.href='tel:'+phone.replace(/[^+\d]/g,'');a.textContent=phone;methods.appendChild(a);
-    }
-  }
   document.getElementById("year").textContent = new Date().getFullYear();
   calculate();
 })();
